@@ -1,4 +1,4 @@
-ANMOL NEGI — 01-premium-hero
+ANMOL NEGI — 02-analyst-dashboard
 
 This is a complete, independent static website.
 Open index.html in Chrome or Edge. Keep the CSS, JavaScript, PDF and assets folder next to it.
