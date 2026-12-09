@@ -1,17 +1,9 @@
-ANMOL NEGI — RESPONSIVE PORTFOLIO
+Anmol Negi — Project Showcase / Virtual Experience update
 
-SETUP
-1. Extract the ZIP. Open index.html in a browser to preview.
-2. To update your existing portfolio-2026 repo, upload the extracted root files: index.html, styles.css, script.js, Anmol_Negi_Resume.pdf, README.txt. Replace the current versions.
-3. Keep the assets directory. Upload every image and icon.svg into that directory (not the repository root). File names are case-sensitive.
-4. Commit to main. GitHub Pages is already configured for main / root according to your screenshot. Check Actions for a successful deployment, then open your existing portfolio URL.
-5. If your browser displays the old version, refresh with Ctrl+F5.
+This package includes the complete website, including the previous cursor glow and light/dark mode.
 
-FEATURES
-Responsive grids; mobile navigation and quick actions; light/dark themes; project and skill filters; case study dialogs; five certificate PNG previews and one external course credential; actual Myntra static screenshot; illustrative DCF calculator; relative paths; no external libraries.
+New: Goldman Sachs Excel Skills for Business and PwC Power BI Forage simulations in Virtual Experience. Both also remain in Credentials. The new PNG uploads replace their previous images using the same filenames.
 
-TESTING / LIMITATIONS
-JavaScript syntax, local references and original asset bytes checked. Inlined Chromium preview tested at 320, 390, 768, 901 and 1440 CSS pixels: no horizontal page overflow; mobile menu, project/skill filters, project dialog, DCF calculations, certificate image preview and theme switch passed. Direct local page navigation was blocked by the environment; live deployment, external URLs and actual device testing not verified. Resume and image files become public if deployed. DCF is an example, not a real-company valuation. No changes made to GitHub.
+To update an existing Project Showcase Glow deployment: replace index.html at the repository root, and upload assets/excel-skills-for-business.png and assets/power-bi-job-simulation.png into the existing assets directory. CSS and JS are unchanged. If unsure which version you have deployed, upload all files in this complete package (not the ZIP itself).
 
-CURSOR GLOW UPDATE
-A soft gold spotlight follows the mouse with eased movement. It adapts to light mode, does not intercept clicks, and is disabled for touch input and reduced motion. For the previous responsive portfolio, replace only styles.css and script.js; all other files are unchanged.
+Commit, check Actions, and refresh the live site. No backend or dependencies are required.
