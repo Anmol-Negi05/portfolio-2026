@@ -21,3 +21,61 @@ function openImage(key){let m=imageMetadata[key];showModal(m.title,`<img class="
 $$('[data-image-open]').forEach(b=>b.onclick=()=>openImage(b.dataset.imageOpen));$$('[data-image-download]').forEach(b=>b.onclick=()=>downloadImage(b.dataset.imageDownload));
 let toastTimer;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2600)}$('#copy-email').onclick=async()=>{const email='anmolnegi05@gmail.com';try{await navigator.clipboard.writeText(email);toast('Email copied')}catch(e){let input=document.createElement('textarea');input.value=email;document.body.append(input);input.select();let ok=document.execCommand('copy');input.remove();toast(ok?'Email copied':'Email: '+email)}};
 if($('#fcf')){const fmt=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:1})+' cr';function calc(){let f=Number($('#fcf').value),g=Number($('#growth').value)/100,r=Number($('#discount').value)/100,t=Number($('#terminal').value)/100;['growth','discount','terminal'].forEach(k=>$('#'+k+'-label').textContent=$('#'+k).value+'%');if(!Number.isFinite(f)||f<0||f>1000000||$('#fcf').value===''){['dcf-value','dcf-pv','dcf-tv'].forEach(k=>$('#'+k).textContent='—');$('#dcf-chart').replaceChildren();return}let flows=Array.from({length:5},(_,i)=>f*(1+g)**(i+1));let pv=flows.reduce((s,n,i)=>s+n/(1+r)**(i+1),0),tv=flows[4]*(1+t)/(r-t)/(1+r)**5;$('#dcf-value').textContent=fmt(pv+tv);$('#dcf-pv').textContent=fmt(pv);$('#dcf-tv').textContent=fmt(tv);$('#dcf-chart').innerHTML=flows.map((n,i)=>`<div class="dcf-column"><span>${n.toLocaleString('en-IN',{maximumFractionDigits:0})}</span><i style="height:${Math.max(0,n/(Math.max(...flows)||1)*100)}px"></i><span>Y${i+1}</span></div>`).join('')}['fcf','growth','discount','terminal'].forEach(k=>$('#'+k).addEventListener('input',calc));$('#reset-dcf').onclick=()=>{Object.entries({fcf:100,growth:8,discount:12,terminal:3}).forEach(([k,v])=>$('#'+k).value=v);calc()};calc()}
+
+// Responsive navigation: close on Escape, outside tap, and desktop resize.
+function closeNav(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}
+menu.addEventListener('click',()=>{menu.textContent=nav.classList.contains('open')?'×':'☰'});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeNav()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeNav();menu.focus()}});
+document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!e.target.closest('.header'))closeNav()});
+matchMedia('(min-width: 901px)').addEventListener('change',e=>{if(e.matches)closeNav()});
+
+/* Cursor spotlight: smooth motion, no hit-testing, no touch animation. */
+(() => {
+  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const layer = document.createElement('div');
+  layer.className = 'cursor-light-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  const light = document.createElement('div');
+  light.className = 'cursor-light';
+  layer.append(light);
+  document.body.append(layer);
+  let x = NaN, y = NaN, targetX = 0, targetY = 0, frame = 0, last = 0;
+  const allowed = () => hover.matches && !reduced.matches && !document.hidden;
+  function paint() {
+    light.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+  }
+  function hide() {
+    layer.classList.remove('is-visible');
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; last = 0; x = y = NaN;
+  }
+  function follow(now) {
+    frame = 0;
+    if (!allowed()) { hide(); return; }
+    const dt = last ? Math.min(now - last, 50) : 16.67;
+    last = now;
+    const ease = 1 - Math.exp(-dt / 52);
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    if (Math.hypot(targetX - x, targetY - y) < .35) {
+      x = targetX; y = targetY; last = 0; paint(); return;
+    }
+    paint();
+    frame = requestAnimationFrame(follow);
+  }
+  window.addEventListener('pointermove', event => {
+    if (!allowed() || !['mouse', 'pen'].includes(event.pointerType)) { hide(); return; }
+    targetX = event.clientX; targetY = event.clientY;
+    if (!Number.isFinite(x)) { x = targetX; y = targetY; paint(); }
+    layer.classList.add('is-visible');
+    if (!frame && (x !== targetX || y !== targetY)) frame = requestAnimationFrame(follow);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  window.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') hide(); }, { passive: true });
+  document.addEventListener('visibilitychange', hide);
+  hover.addEventListener('change', hide);
+  reduced.addEventListener('change', hide);
+})();
