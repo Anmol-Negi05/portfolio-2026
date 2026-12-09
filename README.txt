@@ -1,4 +1,4 @@
-ANMOL NEGI — 02-analyst-dashboard
+ANMOL NEGI — 03-bento-skills
 
 This is a complete, independent static website.
 Open index.html in Chrome or Edge. Keep the CSS, JavaScript, PDF and assets folder next to it.
